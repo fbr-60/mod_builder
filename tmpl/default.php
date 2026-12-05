@@ -26,6 +26,6 @@ if ($params->get('backgroundimage')) {
 
 ?>
 
-<div id="builder-<?php echo $modId; ?>" class="builder">
+<div id="builder_<?php echo $modId; ?>" class="builder">
     <?php echo $module->content; ?>
 </div>

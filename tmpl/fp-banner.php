@@ -27,61 +27,29 @@ if ($params->get('backgroundimage')) {
 //', ['name' => $modId]);
 }
 ?>
-<style>
-.demo-33 {
-	min-height: calc(100vh - 80px);
-	background: #0c0c0c;	
-	filter: brightness(0.8) sepia(0.8)
-}
-@media(min-width: 1200px) {
-		.demo-33 {
-		//background: #0c0c0c url(/images/banner-full-4.webp);
-		background-size: auto 100%;		
-		background-repeat: no-repeat;
-		background-position: center 0;
-		background-position: -80px top;
-		
-		justify-content: center;
-	
-	}
-}
-@media(min-width: 1200px) {
-	.demo-33 {
-		background-position: -110px 0px;	
-	}
-}
 
 
-
-#sect__<?php echo $modId; ?> {
-	overflow-y: hidden;
-	color: #fff;
+#builder_<?php echo $modId; ?> .content-builder {
+	width: 500px;
+	height: auto;
 }
 
-#sect__<?php echo $modId; ?> h1 {color: #f2dcb2;}
-#sect__<?php echo $modId; ?>	.right_p33 > * {
-	margin-top: 50px;
-}
-	
 @media(min-width: 640px) {
-	#sect__<?php echo $modId; ?>	.right_p33 > * {
-		margin-top: 160px;
-		width: 500px;
+	#builder_<?php echo $modId; ?>	.right_p33 > * {
+		margin-top: 0;
 		background: rgba(0,0,0, .5);
 	}
 }
 @media(min-width: 1200px) {
-	#sect__<?php echo $modId; ?> {
+	#builder_<?php echo $modId; ?> {
 		background-image: url(<?php echo $url; ?>);
 		background-color: #0c0c0c;
 		background-repeat: no-reapeat;
 		overflow-y: auto;
 	}
-	.right_p33 > * {
-		width: 500px;
+	.content-builder {
 		padding: 40px;
 		color: #fff;
-		right: 140px;
 		background: transparent;
 	}
 }
@@ -95,6 +63,11 @@ if ($params->get('backgroundimage')) {
 // background - standard
 // advanced bg/img - creat!
 // breakpoint for img @l - creat!
+$animate = 1;
+if ($animate == 1) {
+	$attr_kb = ' uk-scrollspy="cls: uk-animation-kenburns; repeat: true"';
+	$class_kb = ' uk-animation-reverse uk-transform-origin-top-right ';
+}
 
 /*
 if ($params->get('modcontainer', 1)== 1) {
@@ -110,7 +83,8 @@ $i = 0;
 $advimg = '';
 $mob_img = HTMLHelper::_('cleanImageURL', $params->get('adv_media'))->url;
 ?>	
-	<div id="<?php echo "sect__" . $modId; ?>" class="section banner uk-width-1-1 <?php echo $suffix; ?>">
+	<div id="<?php echo "sect__" . $modId; ?>" 
+				class="section banner uk-width-1-1 <?php echo $suffix; ?><?php echo $class_kb; ?>"<?php echo $attr_kb; ?>>
 		<div class="intro uk-width-1-1<?php echo $modContainer; ?>">
 			<?php if($mob_img) : ?>
 			<div><img class="uk-hidden<?php echo $breakp; ?>" src="<?php echo $mob_img; ?>" alt="bg img"></div>

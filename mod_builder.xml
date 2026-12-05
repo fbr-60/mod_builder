@@ -25,19 +25,6 @@
 		<fields name="params">
 			<fieldset name="options" label="COM_MODULES_BASIC_FIELDSET_LABEL">
 				<field
-					name="prepare_content"
-					type="radio"
-					layout="joomla.form.field.radio.switcher"
-					label="MOD_BUILDER_FIELD_PREPARE_CONTENT_LABEL"
-					description="MOD_BUILDER_FIELD_PREPARE_CONTENT_DESC"
-					default="0"
-					filter="integer"
-					>
-					<option value="0">JNO</option>
-					<option value="1">JYES</option>
-				</field>
-
-				<field
 					name="backgroundimage"
 					type="media"
 					schemes="http,https,ftp,ftps,data,file"
@@ -68,6 +55,56 @@
 				</field>
 
 				<field
+					name="adv_media"
+					type="media"
+					schemes="http,https,ftp,ftps,data,file"
+					validate="url"
+					relative="true"
+					label="Advaced Media"
+				/>
+				
+				<field
+					name="adv_box"
+					type="textarea"
+					label="Advanced block"
+					filter="raw"
+					rows="3"
+				/>
+				
+			</fieldset>
+			
+			<fieldset name="settings" label="Settings">
+				
+				<field
+					name="prepare_content"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="MOD_BUILDER_FIELD_PREPARE_CONTENT_LABEL"
+					description="MOD_BUILDER_FIELD_PREPARE_CONTENT_DESC"
+					default="0"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="choose_colors"
+					type="list"
+					label="Title colors"
+					description="MOD_BUILDER_FIELD_PREPARE_CONTENT_DESC"
+					default="0"
+					>
+					<option value="#a49f8e">default</option>
+					<option value="--color-black">black</option>
+					<option value="--color-white">white</option>
+					<option value="--color-blue">blue</option>
+					<option value="--color-green">green</option>
+					<option value="--color-gray">gray</option>
+					<option value="--color-orange">orange</option>
+				</field>
+
+				<field
 					name="bg_animate"
 					type="radio"
 					layout="joomla.form.field.radio.switcher"
@@ -80,25 +117,19 @@
 					<option value="1">JYES</option>
 				</field>
 
-			</fieldset>
-			
-			<fieldset name="settings" label="Settings">
-				
 				<field
-					name="adv_media"
-					type="media"
-					schemes="http,https,ftp,ftps,data,file"
-					validate="url"
-					relative="true"
-					label="Advaced Media"
-				/>
-				<field
-					name="adv_box"
-					type="textarea"
-					label="Advanced block"
-					filter="raw"
-					rows="3"
-				/>
+					name="bg_fixed"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="Fixed background"
+					description=""
+					default="0"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
 				<field
 					name="media_width"
 					type="list"
@@ -141,17 +172,56 @@
 					<option value="uk-container">container</option>
 					<option value="uk-container-large uk-margin-auto">small container</option>
 				</field>
+				
 				<field
 					name="block_style"
 					type="list"
 					label="Style"
-					default="" >
-					<option value="uk-card uk-card-default uk-card-wrap uk-card-body uk-card-small uk-card-hover">card</option>
+					default="uk-panel" >
+					<option value="uk-card uk-card-default uk-card-wrap uk-card-body uk-card-hover">card</option>
+					<option value="uk-card uk-card-primary uk-card-wrap uk-card-body">card primary</option>
+					<option value="uk-card uk-card-secondary uk-card-wrap uk-card-body">card secondary</option>
 					<option value=" fbr-b ">border</option>
 					<option value=" fbr ">padding</option>
 					<option value="uk-panel">none</option>
 				</field>
 				
+				<field
+					name="overlay"
+					type="list"
+					label="Overlay"
+					default="" >
+					<option value="">None</option>
+					<option value=" uk-overlay uk-overlay-default ">Default</option>
+					<option value=" uk-overlay uk-overlay-primary ">Dark</option>
+				</field>
+				
+				<field
+					name="content_position"
+					type="list"
+					label="Content Position"
+					default="uk-position-cover" >
+					<option value=" uk-position-large uk-position-cover ">Cover</option>
+					<option value=" uk-position-large uk-position-center ">Center</option>
+					<option value=" uk-position-large uk-position-left-center ">Left</option>
+					<option value=" uk-position-large uk-position-center-right ">Right</option>
+					<option value=" uk-position-large uk-position-top-right ">Top-Right</option>
+					<option value=" uk-position-large uk-position-top-left ">Top-Left</option>
+					<option value=" uk-position-large uk-overlay uk-position-bottom-left ">Bottom-Left</option>
+					<option value=" uk-position-large uk-overlay uk-position-bottom-right ">Bottom-Right</option>
+				</field>
+				
+				<field
+					name="content_width"
+					type="list"
+					label="Content width"
+					default=" uk-width-auto" >
+					<option value=" uk-width-auto">auto</option>
+					<option value=" uk-width-large">450px</option>
+					<option value=" uk-width-xlarge">600px</option>
+					<option value=" uk-width-2xlarge">750px</option>
+					<option value=" uk-container-small">900px</option>
+				</field>				
 				
 			</fieldset>
 			
@@ -182,6 +252,24 @@
 					>
 					<option value="1">JGLOBAL_USE_GLOBAL</option>
 					<option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
+				</field>
+
+				<field
+					name="header_tag"
+					type="list"
+					label="Header tag"
+					default=""
+					validate="options"
+					>
+					<option value="h1">JH1</option>
+					<option value="h2">JH2</option>
+					<option value="h3">JH3</option>
+					<option value="h4">JH4</option>
+					<option value="h5">JH5</option>
+					<option value="h6">JH6</option>
+					<option value="div">DIV</option>
+					<option value="span">SPAN</option>
+					<option value="stroun">STRONG</option>
 				</field>
 
 				<field

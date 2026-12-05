@@ -14,50 +14,83 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Uri\Uri;
 
-$modId = 'builder_' . $module->id;
+
+$modId 	= 'builder_' 	. $module->id;
+$mid 		= "#builder_" . $module->id;
 
 if ($params->get('adv_media')) {
 		$medialink =  Uri::root(true) . '/' . HTMLHelper::_('cleanImageURL', $params->get('adv_media'))->url;
-		$mediastyle = '#' . $modId . ' .media-wrap {background-image: url(' . $medialink . ')}';
+		$mediastyle = $mid . ' .media-wrap {background-image: url(' . $medialink . ')}';
     $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
 		$wa->addInlineStyle($mediastyle , ['name' => $modId]);    
 }
-$newintortext = str_replace('<ul>', '<ul class="sq_red_24">', $module->content);
-$container = $params->get('wrap_container', 0);
 
+if ($params->get('bg_fixed')) {
+	$bg_fixed = $params->get('bg_fixed') ? " fixed" : " none";
+}
+if ($params->get('backgroundimage')) {
+    $url = HTMLHelper::_('cleanImageURL', $params->get('backgroundimage'))->url;
+}
+if ($params->get('adv_media')) {
+    $url_mob = HTMLHelper::_('cleanImageURL', $params->get('adv_media'))->url;
+}
+
+if($params->get('bg_type') == 0) {
+	$background = $params->get('backgroundcolor') . ";";
+	$background_m = $params->get('backgroundcolor') . ";";
+} elseif($params->get('bg_type') == 1) {
+	$background = $params->get('backgroundcolor', '') . " url(/" . $url . ");";//img
+	$background_m = $params->get('backgroundcolor', '') . " url(/" . $url_mob . ");";//img
+} else {
+	$background = "none;";// none
+	$background_m = "none;";// none
+}
+
+$animate = $params->get("bg_animate");
+$fixed = $params->get("bg_fixed");
+if ($animate == 1) {
+	$attr_kb = 'uk-scrollspy="cls: uk-animation-kenburns; repeat: true"';
+	$class_kb = '  uk-animation-reverse uk-transform-origin-bottom-right ';
+} else {
+	$attr_kb = $class_kb = "";
+}
+if ($fixed) $class_kb .= " bgfix";
+
+// echo $background_m;
+$htag = $params->get("header_tag", "h3");
+$container = $params->get('wrap_container', 0);
 $media_class = $params->get('media_width') . $params->get('media_breakpoint') .$params->get('media_position');
 // $content_class = " uk-card uk-card-default uk-card-body uk-card-hover ";
 $content_class = $params->get('block_style'); // ? $params->get('block_style') : '';
-$flex_class = " uk-flex uk-flex-middle uk-width-expand ";
+$content_position =  $params->get('content_position') . " uk-position-large";//" uk-position-center uk-position-large";
+$content_width =$params->get('content_width');
+$flex_class = " uk-flex uk-flex-right ";
 ?>
+<div id="<?php echo $modId; ?>" class="section full-height <?php echo $class_kb; ?>" <?php echo $attr_kb; ?>>
+	
+		<div class="<?php echo $content_position; ?>">			
+			
+				<div class="<?php echo $content_class; ?> <?php echo $content_width; ?>">
+					<<?php echo $htag; ?> class="uk-h1 uk-text-center b_title"><?php echo $module->title; ?></<?php echo $htag; ?>>
+					<?php echo $module->content; ?>
+				</div>			
+			
+		</div>
+		
 <style>
-@media(max-width: 639px) {
-	#<?php echo $modId; ?> .fp-overflow {
-		background: url(<?php echo $medialink; ?>) no-repeat;
-		background-size: auto 100%;
+	<?php echo $mid; ?> {
+		background: <?php  echo $background_m; ?>
+		background-repeat: no-repeat;
+		background-size: cover;	
+		@media(min-width: 640px) {
+			background: <?php  echo $background; ?>
+			background-repeat: no-repeat;
+			background-size: cover;
+		}		
 	}
-}
-.fp3-img img {height: calc(100vh - 80px);}
-
-</style>
-<div id="<?php echo $modId; ?>" class="section full-height sect_top">
-
-	<?php if ($container) : ?><div class="<?php echo ($container); ?>"><?php endif; ?>
+	<?php echo $mid; ?> .b_title {
+		color: var(<?php echo $params->get('choose_colors'); ?>);
+	}
+</style>	
 	
-	<div class="mainbox uk-background-cover uk-grid-small" uk-grid>
-		
-		<div class="uk-flex uk-flex-middle uk-width-expand<?php echo $params->get('media_breakpoint'); ?>">
-			<div class="content-wrap <?php echo $content_class; ?>">
-				<?php echo $newintortext; ?>
-			</div>
-		</div>
-		
-		<div class="media-wrap uk-width-expand uk-inline uk-visible@s <?php echo $media_class; ?>" uk-height-viewport>
-			<div class="uk-h2 uk-text-center uk-position-large uk-position-center uk-light" uk-scrollspy="cls: uk-animation-fade; delay: 1000"><?php echo $params->get('adv_box'); ?></div>
-		</div>
-		
-	</div>
-	
-	<?php if ($container) : ?> </div> <?php endif; ?>
-		
 </div>

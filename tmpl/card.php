@@ -34,7 +34,7 @@ $i = 0;
 ?>
 
 
-<div id="<?php echo "sect__" . $modId; ?>" class="section " >
+<div id="<?php echo "builder_" . $modId; ?>" class="section " >
 
 	<div class="intro <?php echo $container_type; ?>">
 		

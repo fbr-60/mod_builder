@@ -37,18 +37,18 @@ $i = 0;
 <style>
 <?php if($params->get("bg_type", 1) == 1) : ?>
 .build-mod {color: #fff !important;}
-#<?php echo "sect__" . $modId; ?> 	<?php echo $style_bg; ?>
-#<?php echo "sect__" . $modId; ?> {
+#<?php echo "builder_" . $modId; ?> 	<?php echo $style_bg; ?>
+#<?php echo "builder_" . $modId; ?> {
 	background-size: cover;
 	backgroun-repeat: no-repeat;	
 	background-attachment: fixed;
 }
 <?php elseif($params->get("bg_type", 2) == 0) : ?>
-#<?php echo "sect__" . $modId; ?> {background-color: <?php echo $params->get('backgroundcolor'); ?>}
+#<?php echo "builder_" . $modId; ?> {background-color: <?php echo $params->get('backgroundcolor'); ?>}
 <?php endif; ?>
 </style>
 
-<div id="<?php echo "sect__" . $modId; ?>" class="build-mod section  <?php echo $params->get('moduleclass_sfx', '');?>" >
+<div id="<?php echo "builder_" . $modId; ?>" class="build-mod section  <?php echo $params->get('moduleclass_sfx', '');?>" >
 
 	<div class="intro <?php echo $container_type; ?>">
 		
