@@ -1,0 +1,27 @@
+
+[id*="builder_"].section  {
+		contain: layout style paint;
+}
+.builder-bg {
+  background-color: var(--b-color, transparent);
+  background-image: var(--b-bg-m, none);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.builder-bg.bgfix { background-attachment: fixed; }
+.builder-bg .b_title { color: var(--b-title, inherit); }
+
+.builder-bg {
+  background-color: var(--b-color, transparent);
+  background-image: var(--b-desk, var(--b-bg-m, none));
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 639px) {
+  .builder-bg {
+    background-image: var(--b-bg-m, var(--b-desk, none));
+  }
+}

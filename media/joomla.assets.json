@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_builder",
+  "version": "1.0.0",
+  "assets": [
+    {
+      "name": "mod_builder",
+      "type": "style",
+      "uri": "mod_builder/builder.css"
+    }
+  ]
+}

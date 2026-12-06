@@ -15,7 +15,12 @@
 		<folder module="mod_builder">services</folder>
 		<folder>src</folder>
 		<folder>tmpl</folder>
+		<folder>media</folder>
 	</files>
+	<media destination="mod_builder" folder="media">
+    <filename>joomla.asset.json</filename>
+    <folder>css</folder>
+	</media>
 	<languages>
 		<language tag="en-GB">language/en-GB/mod_builder.ini</language>
 		<language tag="en-GB">language/en-GB/mod_builder.sys.ini</language>
@@ -269,7 +274,7 @@
 					<option value="h6">JH6</option>
 					<option value="div">DIV</option>
 					<option value="span">SPAN</option>
-					<option value="stroun">STRONG</option>
+					<option value="strong">STRONG</option>
 				</field>
 
 				<field

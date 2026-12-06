@@ -1,0 +1,34 @@
+
+.demo-33 {
+	min-height: calc(100vh - 80px);
+	background: #0c0c0c;	
+	filter: brightness(0.8) sepia(0.8)
+}
+@media(min-width: 1200px) {
+		.demo-33 {
+		//background: #0c0c0c url(/images/banner-full-4.webp);
+		background-size: auto 100%;		
+		background-repeat: no-repeat;
+		background-position: center 0;
+		background-position: -80px top;
+		
+		justify-content: center;
+	
+	}
+}
+
+
+
+#builder_<?php echo $modId; ?> {
+	overflow-y: hidden;
+	color: #fff;
+}
+
+@media(min-width: 1200px) {
+	#builder_<?php echo $modId; ?> {
+		background-image: url(<?php echo $url; ?>);
+		background-color: #0c0c0c;
+		background-repeat: no-reapeat;
+		overflow-y: auto;
+	}
+}
