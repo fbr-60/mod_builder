@@ -1,66 +1,50 @@
 <?php
+\defined('_JEXEC') or die;
 
-/**
- * @package     Joomla.Site
- * @subpackage  mod_custom
- *
- * @copyright   (C) 2009 Open Source Matters, Inc. <https://www.joomla.org>
- * @license     GNU General Public License version 2 or later; see LICENSE.txt
- */
+use Joomla\Module\Builder\Site\Helper\BuilderHelper as H;
 
-defined('_JEXEC') or die;
+H::loadAssets();
 
-use Joomla\CMS\Factory;
-use Joomla\CMS\HTML\HTMLHelper;
-use Joomla\CMS\Uri\Uri;
+$bg     = H::background($params);
+$wrap   = trim((string) $params->get('wrap_container', ''));
+$bp     = trim((string) $params->get('media_breakpoint', ''));
+$width  = trim((string) $params->get('media_width', 'uk-width-auto'));
+$left   = str_contains((string) $params->get('media_position', ''), 'first');
+$gap    = trim((string) $params->get('two_gap', ''));
+$valgn  = trim((string) $params->get('two_valign', 'uk-flex-middle'));
+$full   = (bool) $params->get('two_fullimg', 0);
+$block  = trim((string) $params->get('block_style', ''));
 
-$modId = 'builder_' . $module->id;
+$secCls     = $full ? ' builder-two-full' . ($bp ? ' builder-bp-' . ltrim($bp, '@') : '') : '';
+$gridCls    = trim($full ? $gap : $gap . ' ' . $valgn);
+$mediaOuter = trim($width . $bp . ($left ? '' : ' uk-flex-last' . $bp) . ($full ? ' builder-media-full' : ''));
+$mediaInner = $full ? '' : trim((string) $params->get('media_style', ''));
 
-$src = HTMLHelper::_('cleanImageURL', $params->get('adv_media'))->url;
-$adv_media = "/" . $src;
-$style_media = "url(" . $src . ")";
-
-if ($params->get('backgroundimage')) {
-    /** @var Joomla\CMS\WebAsset\WebAssetManager $wa */
-    $wa = Factory::getApplication()->getDocument()->getWebAssetManager();
-    $wa->addInlineStyle('
-#' . $modId . '{background-image: url("' . Uri::root(true) . '/' . HTMLHelper::_('cleanImageURL', $params->get('backgroundimage'))->url . '");}
-', ['name' => $modId]);
-}
-
-
-$container = $params->get('wrap_container');
-
-$media_class = $params->get('media_width') . $params->get('media_breakpoint') .$params->get('media_position');
-//$media_position = $params->get('media_position') . " uk-visible@s";
-// $content_class = " uk-card uk-card-default uk-card-body ";
-$content_class = $params->get('') ? $params->get('block-style') : '';
-
+$img = H::url($params->get('adv_media'));
+$box = (string) $params->get('adv_box', '');
 ?>
-<style>
-@media(max-width: 639px) {
-	#<?php echo $modId; ?>.full-height .opt {
-		background: url(/<?php echo $src; ?>) no-repeat;
-		
-	}
-	.full-height .fp-img {background: none;}
-}
-
-</style>
-<div id="<?php echo $modId; ?>" class="section full-height">
-
-	<?php if ($container) : ?><div class="<?php echo ($container); ?>"><?php endif; ?>
-    <div class="opt"  uk-grid>
-			<div class="uk-flex uk-flex-middle uk-width-1-2<?php echo $params->get('media_breakpoint'); ?>">
-				<div class="content-wrap <?php echo $content_class; ?>">
-					<?php echo $module->content; ?>
-					
-				</div>
-			</div>
-			<div class="media-wrap3 uk-visible@s uk-cover-container <?php echo $media_class; ?>" uk-height-viewport> 
-				<div class="fp3-img" ><img src="<?php  echo $adv_media; ?>" uk-cover /></div>
-			</div>
-		</div>
-	<?php if ($container) : ?> </div> <?php endif; ?>
-		
+<div id="builder_<?php echo $module->id; ?>"
+     class="section builder-bg<?php echo $secCls . $bg['class'] . H::suffix($params); ?>"<?php echo $bg['attr']; ?>
+     style="<?php echo $bg['style']; ?>">
+    <?php if ($wrap) : ?><div class="<?php echo $wrap; ?>"><?php endif; ?>
+    <div class="<?php echo $gridCls; ?>" uk-grid>
+        <?php if ($box !== '' || $img) : ?>
+        <div class="<?php echo $mediaOuter; ?>">
+            <div class="builder-media-in <?php echo $mediaInner; ?>">
+                <?php if ($box !== '') : ?>
+                    <?php echo $box; ?>
+                <?php else : ?>
+                    <img src="<?php echo $img; ?>" alt="<?php echo htmlspecialchars((string) $module->title, ENT_COMPAT, 'UTF-8'); ?>" loading="lazy">
+                <?php endif; ?>
+            </div>
+        </div>
+        <?php endif; ?>
+        <div class="uk-width-expand">
+            <div class="builder-text <?php echo $block; ?>">
+                <?php echo H::title($module, $params); ?>
+                <?php echo $module->content; ?>
+            </div>
+        </div>
+    </div>
+    <?php if ($wrap) : ?></div><?php endif; ?>
 </div>

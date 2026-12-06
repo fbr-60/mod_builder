@@ -112,4 +112,55 @@ abstract class BuilderHelper
 
         return $sfx !== '' ? ' ' . htmlspecialchars($sfx, ENT_COMPAT, 'UTF-8') : '';
     }
+		
+		public static function splitContent(string $html, string $marker = '{x2t}'): array
+	{
+    $pos = strpos($html, $marker);
+
+    if ($pos === false) {
+        return [$html, ''];
+    }
+
+    $a = substr($html, 0, $pos);
+    $b = substr($html, $pos + \strlen($marker));
+
+    $void  = ['br', 'hr', 'img', 'input', 'meta', 'link', 'source', 'wbr'];
+    $stack = [];
+
+    preg_match_all('#<(/?)([a-z][a-z0-9]*)\b[^>]*?(/?)>#i', $a, $m, PREG_SET_ORDER);
+
+    foreach ($m as $t) {
+        $name = strtolower($t[2]);
+
+        if ($t[3] === '/' || \in_array($name, $void, true)) {
+            continue;
+        }
+
+        if ($t[1] === '/') {
+            for ($i = \count($stack) - 1; $i >= 0; $i--) {
+                if ($stack[$i][0] === $name) {
+                    array_splice($stack, $i);
+                    break;
+                }
+            }
+        } else {
+            $stack[] = [$name, $t[0]];
+        }
+    }
+
+    foreach (array_reverse($stack) as $s) {
+        $a .= '</' . $s[0] . '>';
+    }
+
+    foreach ($stack as $s) {
+        $b = $s[1] . $b;
+    }
+    // порядок открывающих: внешний первым
+    $open = implode('', array_column($stack, 1));
+    $b    = $open . substr($b, \strlen($open));
+
+    $empty = '#<(p|div|span|h[1-6])[^>]*>(\s|&nbsp;|<br\s*/?>)*</\1>#i';
+
+    return [trim(preg_replace($empty, '', $a)), trim(preg_replace($empty, '', $b))];
+	}	
 }

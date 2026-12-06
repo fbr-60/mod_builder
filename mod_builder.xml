@@ -191,6 +191,15 @@
 					<option value="uk-panel">none</option>
 				</field>
 				
+				<field name="media_style" type="list" label="Media style" default="">
+						<option value="">none</option>
+						<option value="uk-card uk-card-default uk-card-body">card</option>
+						<option value="uk-card uk-card-primary uk-card-body">card primary</option>
+						<option value="uk-card uk-card-secondary uk-card-body">card secondary</option>
+						<option value="fbr-b">border</option>
+						<option value="fbr">padding</option>
+				</field>
+				
 				<field
 					name="overlay"
 					type="list"
@@ -205,8 +214,8 @@
 					name="content_position"
 					type="list"
 					label="Content Position"
-					default="uk-position-cover" >
-					<option value=" uk-position-large uk-position-cover ">Cover</option>
+					default=" uk-position-cover" >
+					<option value=" uk-position-cover">Cover</option>
 					<option value=" uk-position-large uk-position-center ">Center</option>
 					<option value=" uk-position-large uk-position-left-center ">Left</option>
 					<option value=" uk-position-large uk-position-center-right ">Right</option>
@@ -227,7 +236,35 @@
 					<option value=" uk-width-2xlarge">750px</option>
 					<option value=" uk-container-small">900px</option>
 				</field>				
-				
+				<field
+						name="two_gap"
+						type="list"
+						label="Column gap"
+						default="">
+						<option value="uk-grid-small">small</option>
+						<option value="">default</option>
+						<option value="uk-grid-large">large</option>
+						<option value="uk-grid-collapse">none</option>
+				</field>
+				<field
+						name="two_valign"
+						type="list"
+						label="Vertical align"
+						default="uk-flex-middle">
+						<option value="uk-flex-top">top</option>
+						<option value="uk-flex-middle">middle</option>
+						<option value="uk-flex-bottom">bottom</option>
+				</field>
+				<field
+					name="two_fullimg"
+					type="radio"
+					label="Image full height"
+					layout="joomla.form.field.radio.switcher"
+					default="0">
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+			</field>
+			
 			</fieldset>
 			
 			<fieldset name="advanced">
