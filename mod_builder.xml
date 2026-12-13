@@ -72,7 +72,7 @@
 					name="adv_box"
 					type="textarea"
 					label="Advanced block"
-					filter="raw"
+					filter="safehtml"
 					rows="3"
 				/>
 				

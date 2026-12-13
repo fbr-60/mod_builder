@@ -25,26 +25,26 @@ $box = (string) $params->get('adv_box', '');
 ?>
 <div id="builder_<?php echo $module->id; ?>"
      class="section builder-bg<?php echo $secCls . $bg['class'] . H::suffix($params); ?>"<?php echo $bg['attr']; ?>
-     style="<?php echo $bg['style']; ?>">
+     style="<?php // echo $bg['style']; ?>">
     <?php if ($wrap) : ?><div class="<?php echo $wrap; ?>"><?php endif; ?>
-    <div class="<?php echo $gridCls; ?>" uk-grid>
-        <?php if ($box !== '' || $img) : ?>
+    <div class="uk-grid-collapse<?php echo $gridCls; ?>" uk-grid>
+        <?php if ($img) : ?>
         <div class="<?php echo $mediaOuter; ?>">
             <div class="builder-media-in <?php echo $mediaInner; ?>">
-                <?php if ($box !== '') : ?>
-                    <?php echo $box; ?>
-                <?php else : ?>
+                
                     <img src="<?php echo $img; ?>" alt="<?php echo htmlspecialchars((string) $module->title, ENT_COMPAT, 'UTF-8'); ?>" loading="lazy">
-                <?php endif; ?>
+                
             </div>
         </div>
         <?php endif; ?>
+        <?php // if ($box) : ?>
         <div class="uk-width-expand">
             <div class="builder-text <?php echo $block; ?>">
                 <?php echo H::title($module, $params); ?>
                 <?php echo $module->content; ?>
             </div>
         </div>
+        <?php  // endif; ?>
     </div>
     <?php if ($wrap) : ?></div><?php endif; ?>
 </div>

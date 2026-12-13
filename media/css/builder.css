@@ -2,6 +2,7 @@
 [id*="builder_"].section  {
 		contain: layout style paint;
 }
+
 .builder-bg {
   background-color: var(--b-color, transparent);
   background-image: var(--b-bg-m, none);
@@ -24,4 +25,97 @@
   .builder-bg {
     background-image: var(--b-bg-m, var(--b-desk, none));
   }
+}
+.builder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* twoBlock: общее */
+
+
+/* twoBlock: картинка во всю высоту */
+.builder-two-full {
+  --b-off: 60px;
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+}
+.builder-two-full > [class*="uk-container"] { flex: 1; display: flex; flex-direction: column; }
+.builder-two-full > [uk-grid],
+.builder-two-full > [class*="uk-container"] > [uk-grid] { flex: 1; }
+
+.builder-two-full .builder-text {
+  display: flex; 
+	flex-direction: column; 
+	justify-content: center; 
+	height: 100%;
+}
+@media (min-width: 640px) {
+.builder-two-full .builder-media-in img { 
+	height: calc(100vh - var(--b-off));
+}
+}
+.builder-media-full .builder-media-in {
+	flex: 1; 
+	display: flex; 
+}
+
+/* смена отступа по брейкпоинту из media_breakpoint */
+@media (min-width: 640px)  { 
+	.builder-bp-s { --b-off: 60px; } 
+	.builder-two-full .builder-media-full img {
+		
+		object-fit: cover;
+		min-height: calc(100vh - var(--b-off));
+	}
+}
+
+@media (min-width: 960px)  { .builder-bp-m { --b-off: 80px; } }
+@media (min-width: 1200px) { .builder-bp-l { --b-off: 80px; } }
+
+/* Utilite */
+.builder-content ul,
+.builder-content ol {
+	display: inline-block;
+}
+
+#normalpage [id*="builder_"].section .media-wrap {
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+[id*="builder_"].section.builder-two-full .builder-text {
+	padding: 10px;
+}
+
+
+@media (min-width: 640px) {
+	#normalpage [id*="builder_"].section.builder-two-full {
+			padding-top: 0;
+			padding-bottom: 0;
+			padding-left: 0;
+	}
+	[id*="builder_"].section.builder-two-full .builder-text {
+		padding: 30px;
+	}
+}
+@media(min-width: 640px) {
+	#normalpage [id*="builder_"].section.builder-two-full .builder-text {
+		padding: 30px;
+	}
+	[id*="builder_"].section.full-height .media-wrapper .fp-img {
+		height: calc(100vh - var(--b-off));
+	}
+}
+
+
+@media(min-width: 640px) {
+	#fullpage .blog-item img.fp-img {
+			height: calc(100vh - var(--b-off));
+			width: auto;
+	}
+}
+
 }

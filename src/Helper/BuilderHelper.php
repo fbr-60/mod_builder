@@ -91,12 +91,15 @@ abstract class BuilderHelper
     }
 
     /** Заголовок: учитывает «Показать заголовок» модуля */
-    public static function title(object $module, Registry $params, string $class = 'uk-h1 uk-text-center b_title'): string
+    public static function title(object $module, Registry $params, string $class = 'uk-h2 uk-text-center b_title'): string
     {
         if (empty($module->showtitle) || trim((string) $module->title) === '') {
             return '';
         }
-
+				
+				if ($params->get('header_class', '')) {
+					$class = (string) $params->get('header_class', '');
+				}
         $tag = (string) $params->get('header_tag', '');
         $tag = in_array($tag, self::TAGS, true) ? $tag : 'h3';
 
