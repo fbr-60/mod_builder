@@ -16,35 +16,31 @@ $full   = (bool) $params->get('two_fullimg', 0);
 $block  = trim((string) $params->get('block_style', ''));
 
 $secCls     = $full ? ' builder-two-full' . ($bp ? ' builder-bp-' . ltrim($bp, '@') : '') : '';
-$gridCls    = trim($full ? $gap : $gap . ' ' . $valgn);
+// full: колонки без зазора; иначе зазор из two_gap + выравнивание
+$gridCls    = $full ? 'uk-grid-collapse' : trim($gap . ' ' . $valgn);
 $mediaOuter = trim($width . $bp . ($left ? '' : ' uk-flex-last' . $bp) . ($full ? ' builder-media-full' : ''));
 $mediaInner = $full ? '' : trim((string) $params->get('media_style', ''));
 
 $img = H::url($params->get('adv_media'));
-$box = (string) $params->get('adv_box', '');
 ?>
 <div id="builder_<?php echo $module->id; ?>"
      class="section builder-bg<?php echo $secCls . $bg['class'] . H::suffix($params); ?>"<?php echo $bg['attr']; ?>
      style="<?php // echo $bg['style']; ?>">
     <?php if ($wrap) : ?><div class="<?php echo $wrap; ?>"><?php endif; ?>
-    <div class="uk-grid-collapse<?php echo $gridCls; ?>" uk-grid>
+    <div class="<?php echo $gridCls; ?>" uk-grid>
         <?php if ($img) : ?>
         <div class="<?php echo $mediaOuter; ?>">
             <div class="builder-media-in <?php echo $mediaInner; ?>">
-                
-                    <img src="<?php echo $img; ?>" alt="<?php echo htmlspecialchars((string) $module->title, ENT_COMPAT, 'UTF-8'); ?>" loading="lazy">
-                
+                <img src="<?php echo $img; ?>" alt="<?php echo htmlspecialchars((string) $module->title, ENT_COMPAT, 'UTF-8'); ?>" loading="lazy">
             </div>
         </div>
         <?php endif; ?>
-        <?php // if ($box) : ?>
         <div class="uk-width-expand">
             <div class="builder-text <?php echo $block; ?>">
                 <?php echo H::title($module, $params); ?>
                 <?php echo $module->content; ?>
             </div>
         </div>
-        <?php  // endif; ?>
     </div>
     <?php if ($wrap) : ?></div><?php endif; ?>
 </div>

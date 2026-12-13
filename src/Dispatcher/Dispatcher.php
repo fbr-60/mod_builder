@@ -35,7 +35,7 @@ class Dispatcher extends AbstractModuleDispatcher
     {
         $data = parent::getLayoutData();
 
-        if (($data['params'])->get('prepare_content', 1)) {
+        if (($data['params'])->get('prepare_content', 0)) {
             ($data['module'])->content = HTMLHelper::_('content.prepare', ($data['module'])->content, '', 'builder.content');
         }
 

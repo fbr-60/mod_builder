@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <extension type="module" client="site" method="upgrade">
 	<name>mod_builder</name>
-	<author>Joomla! Project</author>
-	<creationDate>2004-07</creationDate>
-	<copyright>(C) 2005 Open Source Matters, Inc.</copyright>
+	<author>Fedor Godunov</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 Fedor Godunov</copyright>
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-	<authorEmail>admin@joomla.org</authorEmail>
-	<authorUrl>www.joomla.org</authorUrl>
+	<authorUrl>https://github.com/fbr-60/mod_builder</authorUrl>
 	<version>1.0.0</version>
 	<description>MOD_BUILDER_XML_DESCRIPTION</description>
 	<namespace path="src">Joomla\Module\Builder</namespace>
@@ -18,12 +17,14 @@
 		<folder>media</folder>
 	</files>
 	<media destination="mod_builder" folder="media">
-    <filename>joomla.asset.json</filename>
-    <folder>css</folder>
+		<filename>joomla.asset.json</filename>
+		<folder>css</folder>
 	</media>
 	<languages>
 		<language tag="en-GB">language/en-GB/mod_builder.ini</language>
 		<language tag="en-GB">language/en-GB/mod_builder.sys.ini</language>
+		<language tag="ru-RU">language/ru-RU/mod_builder.ini</language>
+		<language tag="ru-RU">language/ru-RU/mod_builder.sys.ini</language>
 	</languages>
 	<help key="Site_Modules:_Builder" />
 	<config>
@@ -38,48 +39,42 @@
 					label="MOD_BUILDER_FIELD_BACKGROUNDIMAGE_LABEL"
 				/>
 				<field
-					name="backgroundcolor" 
-					type="color" 
-					default="#e5e5e5" 
+					name="backgroundcolor"
+					type="color"
+					default="#e5e5e5"
 					format="hex"
-					label="Select background color"
-					description="If not use background-image"
+					label="MOD_BUILDER_FIELD_BG_COLOR_LABEL"
+					description="MOD_BUILDER_FIELD_BG_COLOR_DESC"
 				/>
-				
 				<field
 					name="bg_type"
 					type="list"
-					label="Background image vs color"
-					description=""
+					label="MOD_BUILDER_FIELD_BG_TYPE_LABEL"
 					default="2"
 					filter="integer"
 				>
-					<option value="2">NONE</option>
-					<option value="0">Color</option>
-					<option value="1">Image</option>
+					<option value="2">MOD_BUILDER_OPT_NONE</option>
+					<option value="0">MOD_BUILDER_OPT_COLOR</option>
+					<option value="1">MOD_BUILDER_OPT_IMAGE</option>
 				</field>
-
 				<field
 					name="adv_media"
 					type="media"
 					schemes="http,https,ftp,ftps,data,file"
 					validate="url"
 					relative="true"
-					label="Advaced Media"
+					label="MOD_BUILDER_FIELD_ADV_MEDIA_LABEL"
 				/>
-				
 				<field
 					name="adv_box"
 					type="textarea"
-					label="Advanced block"
+					label="MOD_BUILDER_FIELD_ADV_BOX_LABEL"
 					filter="safehtml"
 					rows="3"
 				/>
-				
 			</fieldset>
-			
-			<fieldset name="settings" label="Settings">
-				
+
+			<fieldset name="settings" label="MOD_BUILDER_FIELDSET_SETTINGS">
 				<field
 					name="prepare_content"
 					type="radio"
@@ -88,7 +83,7 @@
 					description="MOD_BUILDER_FIELD_PREPARE_CONTENT_DESC"
 					default="0"
 					filter="integer"
-					>
+				>
 					<option value="0">JNO</option>
 					<option value="1">JYES</option>
 				</field>
@@ -96,28 +91,26 @@
 				<field
 					name="choose_colors"
 					type="list"
-					label="Title colors"
-					description="MOD_BUILDER_FIELD_PREPARE_CONTENT_DESC"
-					default="0"
-					>
-					<option value="#a49f8e">default</option>
-					<option value="--color-black">black</option>
-					<option value="--color-white">white</option>
-					<option value="--color-blue">blue</option>
-					<option value="--color-green">green</option>
-					<option value="--color-gray">gray</option>
-					<option value="--color-orange">orange</option>
+					label="MOD_BUILDER_FIELD_TITLE_COLOR_LABEL"
+					default="#a49f8e"
+				>
+					<option value="#a49f8e">MOD_BUILDER_OPT_DEFAULT</option>
+					<option value="--color-black">MOD_BUILDER_OPT_BLACK</option>
+					<option value="--color-white">MOD_BUILDER_OPT_WHITE</option>
+					<option value="--color-blue">MOD_BUILDER_OPT_BLUE</option>
+					<option value="--color-green">MOD_BUILDER_OPT_GREEN</option>
+					<option value="--color-gray">MOD_BUILDER_OPT_GRAY</option>
+					<option value="--color-orange">MOD_BUILDER_OPT_ORANGE</option>
 				</field>
 
 				<field
 					name="bg_animate"
 					type="radio"
 					layout="joomla.form.field.radio.switcher"
-					label="Animate background"
-					description=""
+					label="MOD_BUILDER_FIELD_BG_ANIMATE_LABEL"
 					default="0"
 					filter="integer"
-					>
+				>
 					<option value="0">JNO</option>
 					<option value="1">JYES</option>
 				</field>
@@ -126,11 +119,10 @@
 					name="bg_fixed"
 					type="radio"
 					layout="joomla.form.field.radio.switcher"
-					label="Fixed background"
-					description=""
+					label="MOD_BUILDER_FIELD_BG_FIXED_LABEL"
 					default="0"
 					filter="integer"
-					>
+				>
 					<option value="0">JNO</option>
 					<option value="1">JYES</option>
 				</field>
@@ -138,24 +130,26 @@
 				<field
 					name="media_width"
 					type="list"
-					label="Media width"
-					default=" uk-width-auto">
-					<option value=" uk-width-medium">300px</option>
-					<option value=" uk-width-large">450px</option>
-					<option value=" uk-width-xlarge">600px</option>
-					<option value=" uk-width-3-5">60%</option>
-					<option value=" uk-width-1-2">50%</option>
-					<option value=" uk-width-2-5">40%</option>
-					<option value=" uk-width-1-3">33%</option>
-					<option value=" uk-width-1-4">25%</option>
-					<option value=" uk-width-auto">auto</option>
+					label="MOD_BUILDER_FIELD_MEDIA_WIDTH_LABEL"
+					default="uk-width-auto"
+				>
+					<option value="uk-width-medium">300px</option>
+					<option value="uk-width-large">450px</option>
+					<option value="uk-width-xlarge">600px</option>
+					<option value="uk-width-3-5">60%</option>
+					<option value="uk-width-1-2">50%</option>
+					<option value="uk-width-2-5">40%</option>
+					<option value="uk-width-1-3">33%</option>
+					<option value="uk-width-1-4">25%</option>
+					<option value="uk-width-auto">MOD_BUILDER_OPT_AUTO</option>
 				</field>
 				<field
 					name="media_breakpoint"
 					type="list"
-					label="Media breakpoint"
-					default="" >
-					<option value="">none</option>
+					label="MOD_BUILDER_FIELD_MEDIA_BREAKPOINT_LABEL"
+					default=""
+				>
+					<option value="">MOD_BUILDER_OPT_NONE</option>
 					<option value="@l ">1200px</option>
 					<option value="@m ">960px</option>
 					<option value="@s ">640px</option>
@@ -163,110 +157,125 @@
 				<field
 					name="media_position"
 					type="list"
-					label="Media position"
-					default="" >
-					<option value="uk-flex-first ">left</option>
-					<option value="uk-flex-last ">right</option>
+					label="MOD_BUILDER_FIELD_MEDIA_POSITION_LABEL"
+					default="uk-flex-first "
+				>
+					<option value="uk-flex-first ">MOD_BUILDER_OPT_LEFT</option>
+					<option value="uk-flex-last ">MOD_BUILDER_OPT_RIGHT</option>
 				</field>
 				<field
 					name="wrap_container"
 					type="list"
-					label="To wrap container"
-					default="" >
-					<option value="">none</option>
-					<option value="uk-container">container</option>
-					<option value="uk-container-large uk-margin-auto">small container</option>
+					label="MOD_BUILDER_FIELD_WRAP_CONTAINER_LABEL"
+					default=""
+				>
+					<option value="">MOD_BUILDER_OPT_NONE</option>
+					<option value="uk-container">MOD_BUILDER_OPT_CONTAINER</option>
+					<option value="uk-container-large uk-margin-auto">MOD_BUILDER_OPT_CONTAINER_SMALL</option>
 				</field>
-				
+
 				<field
 					name="block_style"
 					type="list"
-					label="Style"
-					default="uk-panel" >
-					<option value="uk-card uk-card-default uk-card-wrap uk-card-body uk-card-hover">card</option>
-					<option value="uk-card uk-card-primary uk-card-wrap uk-card-body">card primary</option>
-					<option value="uk-card uk-card-secondary uk-card-wrap uk-card-body">card secondary</option>
-					<option value=" fbr-b ">border</option>
-					<option value=" fbr ">padding</option>
-					<option value="uk-panel">none</option>
+					label="MOD_BUILDER_FIELD_BLOCK_STYLE_LABEL"
+					default="uk-panel"
+				>
+					<option value="uk-card uk-card-default uk-card-wrap uk-card-body uk-card-hover">MOD_BUILDER_OPT_CARD</option>
+					<option value="uk-card uk-card-primary uk-card-wrap uk-card-body">MOD_BUILDER_OPT_CARD_PRIMARY</option>
+					<option value="uk-card uk-card-secondary uk-card-wrap uk-card-body">MOD_BUILDER_OPT_CARD_SECONDARY</option>
+					<option value=" fbr-b ">MOD_BUILDER_OPT_BORDER</option>
+					<option value=" fbr ">MOD_BUILDER_OPT_PADDING</option>
+					<option value="uk-panel">MOD_BUILDER_OPT_NONE</option>
 				</field>
-				
-				<field name="media_style" type="list" label="Media style" default="">
-						<option value="">none</option>
-						<option value="uk-card uk-card-default uk-card-body">card</option>
-						<option value="uk-card uk-card-primary uk-card-body">card primary</option>
-						<option value="uk-card uk-card-secondary uk-card-body">card secondary</option>
-						<option value="fbr-b">border</option>
-						<option value="fbr">padding</option>
+
+				<field
+					name="media_style"
+					type="list"
+					label="MOD_BUILDER_FIELD_MEDIA_STYLE_LABEL"
+					default=""
+				>
+					<option value="">MOD_BUILDER_OPT_NONE</option>
+					<option value="uk-card uk-card-default uk-card-body">MOD_BUILDER_OPT_CARD</option>
+					<option value="uk-card uk-card-primary uk-card-body">MOD_BUILDER_OPT_CARD_PRIMARY</option>
+					<option value="uk-card uk-card-secondary uk-card-body">MOD_BUILDER_OPT_CARD_SECONDARY</option>
+					<option value="fbr-b">MOD_BUILDER_OPT_BORDER</option>
+					<option value="fbr">MOD_BUILDER_OPT_PADDING</option>
 				</field>
-				
+
 				<field
 					name="overlay"
 					type="list"
-					label="Overlay"
-					default="" >
-					<option value="">None</option>
-					<option value=" uk-overlay uk-overlay-default ">Default</option>
-					<option value=" uk-overlay uk-overlay-primary ">Dark</option>
+					label="MOD_BUILDER_FIELD_OVERLAY_LABEL"
+					default=""
+				>
+					<option value="">MOD_BUILDER_OPT_NONE</option>
+					<option value=" uk-overlay uk-overlay-default ">MOD_BUILDER_OPT_DEFAULT</option>
+					<option value=" uk-overlay uk-overlay-primary ">MOD_BUILDER_OPT_DARK</option>
 				</field>
-				
+
 				<field
 					name="content_position"
 					type="list"
-					label="Content Position"
-					default=" uk-position-cover" >
-					<option value=" uk-position-cover">Cover</option>
-					<option value=" uk-position-large uk-position-center ">Center</option>
-					<option value=" uk-position-large uk-position-left-center ">Left</option>
-					<option value=" uk-position-large uk-position-center-right ">Right</option>
-					<option value=" uk-position-large uk-position-top-right ">Top-Right</option>
-					<option value=" uk-position-large uk-position-top-left ">Top-Left</option>
-					<option value=" uk-position-large uk-overlay uk-position-bottom-left ">Bottom-Left</option>
-					<option value=" uk-position-large uk-overlay uk-position-bottom-right ">Bottom-Right</option>
+					label="MOD_BUILDER_FIELD_CONTENT_POSITION_LABEL"
+					default=" uk-position-cover"
+				>
+					<option value=" uk-position-cover">MOD_BUILDER_OPT_COVER</option>
+					<option value=" uk-position-large uk-position-center ">MOD_BUILDER_OPT_CENTER</option>
+					<option value=" uk-position-large uk-position-left-center ">MOD_BUILDER_OPT_LEFT</option>
+					<option value=" uk-position-large uk-position-center-right ">MOD_BUILDER_OPT_RIGHT</option>
+					<option value=" uk-position-large uk-position-top-right ">MOD_BUILDER_OPT_TOP_RIGHT</option>
+					<option value=" uk-position-large uk-position-top-left ">MOD_BUILDER_OPT_TOP_LEFT</option>
+					<option value=" uk-position-large uk-overlay uk-position-bottom-left ">MOD_BUILDER_OPT_BOTTOM_LEFT</option>
+					<option value=" uk-position-large uk-overlay uk-position-bottom-right ">MOD_BUILDER_OPT_BOTTOM_RIGHT</option>
 				</field>
-				
+
 				<field
 					name="content_width"
 					type="list"
-					label="Content width"
-					default=" uk-width-auto" >
-					<option value=" uk-width-auto">auto</option>
-					<option value=" uk-width-large">450px</option>
-					<option value=" uk-width-xlarge">600px</option>
-					<option value=" uk-width-2xlarge">750px</option>
-					<option value=" uk-container-small">900px</option>
-				</field>				
+					label="MOD_BUILDER_FIELD_CONTENT_WIDTH_LABEL"
+					default="uk-width-auto"
+				>
+					<option value="uk-width-auto">MOD_BUILDER_OPT_AUTO</option>
+					<option value="uk-width-large">450px</option>
+					<option value="uk-width-xlarge">600px</option>
+					<option value="uk-width-2xlarge">750px</option>
+					<option value="uk-container-small">900px</option>
+				</field>
+
 				<field
-						name="two_gap"
-						type="list"
-						label="Column gap"
-						default="">
-						<option value="uk-grid-small">small</option>
-						<option value="">default</option>
-						<option value="uk-grid-large">large</option>
-						<option value="uk-grid-collapse">none</option>
+					name="two_gap"
+					type="list"
+					label="MOD_BUILDER_FIELD_TWO_GAP_LABEL"
+					default=""
+				>
+					<option value="uk-grid-small">MOD_BUILDER_OPT_SMALL</option>
+					<option value="">MOD_BUILDER_OPT_DEFAULT</option>
+					<option value="uk-grid-large">MOD_BUILDER_OPT_LARGE</option>
+					<option value="uk-grid-collapse">MOD_BUILDER_OPT_NONE</option>
 				</field>
 				<field
-						name="two_valign"
-						type="list"
-						label="Vertical align"
-						default="uk-flex-middle">
-						<option value="uk-flex-top">top</option>
-						<option value="uk-flex-middle">middle</option>
-						<option value="uk-flex-bottom">bottom</option>
+					name="two_valign"
+					type="list"
+					label="MOD_BUILDER_FIELD_TWO_VALIGN_LABEL"
+					default="uk-flex-middle"
+				>
+					<option value="uk-flex-top">MOD_BUILDER_OPT_TOP</option>
+					<option value="uk-flex-middle">MOD_BUILDER_OPT_MIDDLE</option>
+					<option value="uk-flex-bottom">MOD_BUILDER_OPT_BOTTOM</option>
 				</field>
 				<field
 					name="two_fullimg"
 					type="radio"
-					label="Image full height"
 					layout="joomla.form.field.radio.switcher"
-					default="0">
+					label="MOD_BUILDER_FIELD_TWO_FULLIMG_LABEL"
+					default="0"
+					filter="integer"
+				>
 					<option value="0">JNO</option>
 					<option value="1">JYES</option>
-			</field>
-			
+				</field>
 			</fieldset>
-			
+
 			<fieldset name="advanced">
 				<field
 					name="layout"
@@ -291,7 +300,7 @@
 					default="1"
 					filter="integer"
 					validate="options"
-					>
+				>
 					<option value="1">JGLOBAL_USE_GLOBAL</option>
 					<option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option>
 				</field>
@@ -299,10 +308,10 @@
 				<field
 					name="header_tag"
 					type="list"
-					label="Header tag"
+					label="MOD_BUILDER_FIELD_HEADER_TAG_LABEL"
 					default=""
 					validate="options"
-					>
+				>
 					<option value="h1">JH1</option>
 					<option value="h2">JH2</option>
 					<option value="h3">JH3</option>
@@ -313,6 +322,14 @@
 					<option value="span">SPAN</option>
 					<option value="strong">STRONG</option>
 				</field>
+
+				<field
+					name="header_class"
+					type="text"
+					label="MOD_BUILDER_FIELD_HEADER_CLASS_LABEL"
+					description="MOD_BUILDER_FIELD_HEADER_CLASS_DESC"
+					validate="CssIdentifier"
+				/>
 
 				<field
 					name="cache_time"
@@ -326,7 +343,7 @@
 					name="cachemode"
 					type="hidden"
 					default="static"
-					>
+				>
 					<option value="static"></option>
 				</field>
 			</fieldset>

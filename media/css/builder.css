@@ -36,11 +36,15 @@
 
 
 /* twoBlock: картинка во всю высоту */
+/* --b-off зависит от ширины экрана (высота шапки), а не от media_breakpoint */
 .builder-two-full {
   --b-off: 60px;
   padding-top: 0;
   display: flex;
   flex-direction: column;
+}
+@media (min-width: 960px) {
+  .builder-two-full { --b-off: 80px; }
 }
 .builder-two-full > [class*="uk-container"] { flex: 1; display: flex; flex-direction: column; }
 .builder-two-full > [uk-grid],
@@ -62,18 +66,12 @@
 	display: flex; 
 }
 
-/* смена отступа по брейкпоинту из media_breakpoint */
 @media (min-width: 640px)  { 
-	.builder-bp-s { --b-off: 60px; } 
 	.builder-two-full .builder-media-full img {
-		
 		object-fit: cover;
 		min-height: calc(100vh - var(--b-off));
 	}
 }
-
-@media (min-width: 960px)  { .builder-bp-m { --b-off: 80px; } }
-@media (min-width: 1200px) { .builder-bp-l { --b-off: 80px; } }
 
 /* Utilite */
 .builder-content ul,
@@ -116,6 +114,4 @@
 			height: calc(100vh - var(--b-off));
 			width: auto;
 	}
-}
-
 }
